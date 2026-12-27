@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stockroom · 480 backtests</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="26" height="24" viewBox="0 0 33 30" aria-hidden="true">
+            <path fill="currentColor" d="M1 15 9 11V29H1ZM12 9 20 5V29H12ZM23 4 31 0V29H23Z" />
+          </svg>
+          Stockroom <span>/</span> <small>Experiments</small></strong
+        >
+        <button id="method">How we tested <span>ⓘ</span></button>
+      </nav>
+    </header>
+    <main>
+      <div id="loading" role="status">Opening 480 backtests…</div>
+      <div id="content" hidden>
+        <div class="intro">
+          <div>
+            <h1>Three ideas from 480 backtests</h1>
+            <p>40 stock screens, 12 variations each. See which results survived tougher assumptions.</p>
+          </div>
+          <button id="all">All 480 trials <span>↗</span></button>
+        </div>
+        <div id="picks"></div>
+        <section id="main">
+          <div class="left">
+            <div class="head">
+              <h2>Price return</h2>
+              <div id="ranges">
+                <button data-period="early">2020–23</button
+                ><button data-period="late" class="active">2024–26</button
+                ><button data-period="all">All</button>
+              </div>
+            </div>
+            <div id="numbers"></div>
+            <div id="figure">
+              <svg
+                id="chart"
+                role="img"
+                aria-label="Cumulative quarterly price changes against the eligible universe"
+              ></svg>
+              <div id="hover" hidden></div>
+            </div>
+            <div id="caption"></div>
+          </div>
+          <div class="right">
+            <div class="head">
+              <div class="label" id="rule-label">The screen</div>
+              <button id="formula">View query</button>
+            </div>
+            <h2 id="title"></h2>
+            <div id="conditions"></div>
+            <p id="reason"></p>
+          </div>
+        </section>
+        <section id="challenge">
+          <div class="head">
+            <h2>Does the lead hold up?</h2>
+            <button id="positions">Quarterly holdings <span>↗</span></button>
+          </div>
+          <div id="checks"></div>
+          <p id="warning"></p>
+        </section>
+        <section id="control">
+          <div>
+            <h2>Change the assumptions</h2>
+            <p>Apply the same costs and missing exit rule to both portfolios.</p>
+          </div>
+          <label
+            >Cost each way<select id="fees">
+              <option value="0">None</option>
+              <option value="10" selected>0.10%</option>
+              <option value="50">0.50%</option>
+              <option value="100">1.00%</option>
+            </select></label
+          >
+          <label
+            >Unknown exit<select id="loss">
+              <option value="0">Flat</option>
+              <option value="-0.3">−30%</option>
+              <option value="-1">−100%</option>
+            </select></label
+          >
+        </section>
+        <footer>
+          Historical estimates from SEC filings. Prices exclude dividends and can miss corporate actions.
+          The same history was used to compare many ideas. Future results may differ.
+        </footer>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div class="head">
+        <h2 id="modalTitle"></h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

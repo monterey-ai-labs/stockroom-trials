@@ -1,0 +1,15 @@
+# Selection protocol
+
+Use all 40 hypotheses in ideas.js, crossing three capitalization floors with four eligibility rules for 480 trials. These are related variations. This is exploratory research on an already seen sample.
+
+- Select one variant per hypothesis based on 2020 through 2023. Require at least 12 active quarters with at least 20 names each on average, 10 or more names in at least 10 quarters, and at least 20% of sample rows with all fields. Score by mean active quarterly advantage over the same eligible size and overlay universe, subtract one quarter of its volatility and penalize missing exits by 30% on both sides. Use 10 basis points per side and equal weights.
+- Evaluate those fixed variants from 2024 through September 2026. Mark a result for publication as a leading candidate only if it beat its eligible basket in both periods, has at least 10 active later quarters and averages at least 20 later matches. Require a positive later mean spread versus same-sector, same-size non-matches with the same required fields, at least 50% of selections paired, and a positive later advantage when the best relative quarter is removed. Recheck with 50 basis points per side and a 30% loss at unresolved exits.
+- Rank survivors by later quarterly advantage after removing the best quarter. Publish up to three distinct ideas, skipping a lower-ranked basket if its overlap with an earlier one exceeds half the union of their later selections. Show runner-up limitations if none pass. Never treat the later period as a clean holdout.
+
+## Reading the returns
+
+A quarter's signal date is the prior quarter-end. Price change and estimated market cap use marks as of that date. Financial period ends cannot be later than the signal date. The filing cutoff is a week before entry. Keep the number of unfilled positions in the denominator and give those allocations a zero return. For the remaining positions multiply each gross growth factor by (1 − cost) twice. The default fee is 0.1% each side and the missing exit assumption is zero. The same formula applies to the comparison basket.
+
+Peer controls use companies that pass the same size and eligibility rules and have all fields observed but do not match the core hypothesis. Require five controls per selection with the same sector and capitalization band. Bands split at $2 billion, $10 billion and $200 billion. Compute a difference from the equal-weight control mean, average across paired selections, then across quarters. Peer differences always use default costs and missing returns. The outlier test drops the highest realized position each quarter. This is a sensitivity check that cannot be traded in advance.
+
+The 480 screens share many inputs and many of the same stocks. Six passed the stated checks. The three highest remaining scores were inventory restock, growing cash reserves and cash growing faster than receivables. In the later window, removing each quarter's top stock left estimated returns of 38.4%, 25.0% and 33.1% respectively. The second lost its lead. Each screen should be tracked without changes on future filings before making claims about persistence.
