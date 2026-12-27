@@ -1,6 +1,6 @@
 # When rising inventory is good news
 
-I tested 480 versions of 40 stock ideas. The strongest bought companies adding inventory while cash and the share price were also rising. From 2024 through September 2026 its estimated price return was 88% versus 28% for eligible stocks. Drop the best stock every quarter and it still gained 38%. Try that test on the other two finalists. These estimates exclude dividends and some exits are unknown.
+Buying companies with rising inventory, cash and share prices gained 88% from 2024 through September 2026. Eligible stocks gained 28%. Compare the three finalists from 480 tests. Returns exclude dividends.
 
 ## Explore the experiment
 

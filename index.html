@@ -8,6 +8,9 @@
     <link rel="icon" href="data:," />
   </head>
   <body>
+ <div id="snapshot">Loading the backtest…</div>
+ <script src="./card.js"></script>
+ <details id="tools"><summary>Trading costs, missing prices and stress tests</summary>
     <header>
       <nav>
         <strong
@@ -41,14 +44,6 @@
               </div>
             </div>
             <div id="numbers"></div>
-            <div id="figure">
-              <svg
-                id="chart"
-                role="img"
-                aria-label="Cumulative quarterly price changes against the eligible universe"
-              ></svg>
-              <div id="hover" hidden></div>
-            </div>
             <div id="caption"></div>
           </div>
           <div class="right">
@@ -96,7 +91,8 @@
         </footer>
       </div>
     </main>
-    <dialog id="dialog">
+    </details>
+<dialog id="dialog">
       <div class="head">
         <h2 id="modalTitle"></h2>
         <button id="close" aria-label="Close">✕</button>

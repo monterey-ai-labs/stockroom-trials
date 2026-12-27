@@ -2,7 +2,8 @@ import { hypotheses, floors, overlays } from './ideas.js'
 import { stats, rule, compound, mean } from './calc.js'
 
 const $ = (id) => document.getElementById(id)
-const escape = (x) => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const escape = (x) =>
+  String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const pct = (v) => (v == null ? '—' : (v < 0 ? '−' : '+') + (100 * Math.abs(v)).toFixed(1) + '%')
 const pp = (v) => (v == null ? '—' : (v < 0 ? '−' : '+') + (100 * Math.abs(v)).toFixed(1) + ' pp')
 const stamp = (d) =>
@@ -70,7 +71,9 @@ function render() {
   $('title').textContent = titleOf(selected)
   $('rule-label').textContent = 'Trial ' + String(id + 1).padStart(3, '0') + ' / 480'
   $('reason').textContent = hypotheses[selected.h][2]
-  const terms = details[selected.h] ? [...details[selected.h]] : hypotheses[selected.h][1].split(' AND ')
+  const terms = details[selected.h]
+    ? [...details[selected.h]]
+    : hypotheses[selected.h][1].split(' AND ')
   terms.push('Market cap above $' + floors[selected.floor])
   if (selected.overlay)
     terms.push(
@@ -78,7 +81,9 @@ function render() {
         selected.overlay
       ],
     )
-  $('conditions').innerHTML = terms.map((t) => '<div class="condition">' + escape(t) + '</div>').join('')
+  $('conditions').innerHTML = terms
+    .map((t) => '<div class="condition">' + escape(t) + '</div>')
+    .join('')
   $('numbers').innerHTML = [
     ['Screen', current.total],
     ['Eligible stocks', current.base],
@@ -152,121 +157,61 @@ function render() {
 
 function draw() {
   if (!current) return
-  const plot = $('chart'),
-    box = plot.getBoundingClientRect(),
-    w = box.width,
-    h = box.height
-  const left = 43,
-    right = w - 12,
-    bottom = h - 26
-  const pts = [{ s: 0, b: 0 }]
-  for (const p of current.path)
-    pts.push({ s: (1 + pts.at(-1).s) * (1 + p.s) - 1, b: (1 + pts.at(-1).b) * (1 + p.b) - 1 })
-  const values = pts.flatMap((p) => [p.s, p.b])
-  const lo = Math.min(0, ...values),
-    hi = Math.max(0.01, ...values)
-  const rough = (hi - lo) / 4,
-    unit = 10 ** Math.floor(Math.log10(rough))
-  const stride = unit * [1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10].find((n) => n * unit >= rough)
-  const top = Math.ceil(hi / stride) * stride,
-    base = Math.floor(lo / stride) * stride
-  const x = (i) => left + ((right - left) * i) / (pts.length - 1)
-  const y = (v) => bottom - ((bottom - 9) * (v - base)) / (top - base)
-  const grid = []
-  for (let v = base; v < top + stride / 10; v += stride) {
-    grid.push(
-      '<path d="M' +
-        left +
-        ' ' +
-        y(v) +
-        'H' +
-        right +
-        '" stroke="#dce6e0" stroke-dasharray="4 4"/><text x="' +
-        (left - 8) +
-        '" y="' +
-        (y(v) + 4) +
-        '" text-anchor="end">' +
-        Math.round(v * 1000) / 10 +
-        '%</text>',
-    )
+  const { show, periods, safe, table } = StockChart
+  const rows = [[1, 1]]
+  for (const p of current.path) rows.push([(1 + p.s) * rows.at(-1)[0], (1 + p.b) * rows.at(-1)[1]])
+  const ideas = Array.from(new Set([...data.winners, id])).map((key) => [
+    key,
+    titleOf(data.trials[key]),
+  ])
+  const sub = {
+    17: 'Buy companies building inventory as cash and share prices rise.',
+    14: 'Buy companies with large and growing cash reserves.',
+    21: 'Buy companies whose cash grows faster than customer IOUs.',
   }
-  const ticks = Math.max(2, Math.min(7, Math.floor(w / 89)))
-  for (let i = 0; i <= ticks; i++) {
-    const t = Math.round(((pts.length - 1) * i) / ticks)
-    grid.push(
-      '<text x="' +
-        x(t) +
-        '" y="' +
-        (h - 4) +
-        '" text-anchor="' +
-        (!i ? 'start' : i === ticks ? 'end' : 'middle') +
-        '">' +
-        stamp(dates[t]) +
-        '</text>',
-    )
-  }
-  const line = (k) => pts.map((p, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(p[k])).join('')
-  const dot = (k, c) =>
-    '<circle cx="' +
-    right +
-    '" cy="' +
-    y(pts.at(-1)[k]) +
-    '" r="4.7" fill="' +
-    c +
-    '" stroke="white" stroke-width="2"/>'
-  plot.innerHTML =
-    '<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#1eab72" stop-opacity=".22"/><stop offset="100%" stop-color="#1eab72" stop-opacity="0"/></linearGradient></defs>' +
-    grid.join('') +
-    '<path d="' +
-    line('s') +
-    'V' +
-    bottom +
-    'H' +
-    left +
-    'Z" fill="url(#area)"/>' +
-    '<path d="' +
-    line('b') +
-    '" stroke="#c47b38" stroke-width="2" fill="none" stroke-dasharray="7 5"/>' +
-    '<path d="' +
-    line('s') +
-    '" stroke="#067351" stroke-width="3" fill="none" stroke-linejoin="round"/>' +
-    dot('b', '#c47b38') +
-    dot('s', '#067351') +
-    '<g id="cursor"></g>'
-  const hover = $('hover')
-  const closest = (e) =>
-    Math.max(
-      0,
-      Math.min(
-        pts.length - 1,
-        Math.round(
-          ((e.clientX - plot.getBoundingClientRect().left - left) / (right - left)) * (pts.length - 1),
-        ),
-      ),
-    )
-  plot.onpointermove = (e) => {
-    const i = closest(e),
-      p = pts[i]
-    hover.hidden = false
-    hover.innerHTML = stamp(dates[i]) + '<br>Screen ' + pct(p.s) + '<br>Eligible ' + pct(p.b)
-    hover.style.left =
-      Math.max(0, x(i) + (x(i) + hover.offsetWidth + 12 > w ? -hover.offsetWidth - 10 : 10)) + 'px'
-    $('cursor').innerHTML =
-      '<path d="M' +
-      x(i) +
-      ' 4V' +
-      bottom +
-      '" stroke="#64867a"/><circle cx="' +
-      x(i) +
-      '" cy="' +
-      y(p.s) +
-      '" r="4" fill="#067351"/>'
-  }
-  plot.onpointerleave = () => {
-    hover.hidden = true
-    $('cursor').innerHTML = ''
-  }
-  plot.onclick = (e) => positions(Math.max(0, closest(e) - 1))
+  const ruleInfo =
+    '<p>' +
+    safe(textOf(selected)) +
+    '</p><p>Stocks that pass the size and industry or price filters form the comparison group. Positions start at equal weights each quarter. An unfilled purchase stays in cash.</p><p>' +
+    current.unknown +
+    ' missing exits, each assigned ' +
+    Math.round(100 * loss) +
+    '%. ' +
+    current.unfilled +
+    ' unfilled purchases.</p>'
+  show({
+    idea: id,
+    ideas,
+    choose: (i) => {
+      id = +i
+      render()
+    },
+    period: windowName,
+    periods: [
+      ['early', '2020–23'],
+      ['late', '2024–26'],
+      ['all', 'All years'],
+    ],
+    setPeriod: (v) => document.querySelector('[data-period="' + v + '"]').click(),
+    sub: sub[selected.h] || hypotheses[selected.h][2].split('. ')[0] + '.',
+    labels: [
+      { 17: 'Inventory', 14: 'Reserves', 21: 'Receivables' }[selected.h] || 'Screen',
+      'Eligible stocks',
+    ],
+    rows,
+    dates,
+    freq: 4,
+    note:
+      'Price returns exclude dividends. Costs are ' +
+      (fee / 100).toFixed(2) +
+      '% per trade. Some sale prices are missing.',
+    actions: [
+      ['See holdings', () => positions()],
+      ['Win rates', periods(rows, 4, 'eligible stocks')],
+      ['How it works', ruleInfo],
+      ['All 480 trials', trials],
+    ],
+  })
 }
 function show(title, markup) {
   $('modalTitle').textContent = title
@@ -415,10 +360,11 @@ $('fees').onchange = $('loss').onchange = render
 for (const b of document.querySelectorAll('[data-period]'))
   b.onclick = () => {
     windowName = b.dataset.period
-    for (const t of document.querySelectorAll('[data-period]')) t.classList.toggle('active', t === b)
+    for (const t of document.querySelectorAll('[data-period]'))
+      t.classList.toggle('active', t === b)
     render()
   }
-window.addEventListener('resize', draw)
+
 async function load() {
   const response = await fetch('./results.gz')
   if (!response.ok) throw Error('Results unavailable')
