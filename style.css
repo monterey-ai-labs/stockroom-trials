@@ -644,3 +644,11 @@ td small {
     max-width: 100%;
   }
 }
+
+:root,body{background:white;margin:0;min-width:0}
+#snapshot:not(:defined){color:#59647b}
+#tools>summary{cursor:pointer;color:#56637a;margin:auto;padding:0 clamp(27px,5vw,52px) 18px;max-width:930px;list-style:none;font:550 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#tools>summary::-webkit-details-marker{display:none}
+#tools>summary::after{display:inline-block;content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;margin:0 0 3px 10px;transform:rotate(45deg)}
+#tools[open]>summary::after{transform:rotate(-135deg)}
+#tools[open]{background:#f8fafc} #tools[open]>summary{padding-top:16px}
