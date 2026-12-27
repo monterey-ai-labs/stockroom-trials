@@ -1,18 +1,15 @@
-# When rising inventory is good news
+# I tried 480 stock ideas. Here are the best three
 
-I tested 480 versions of 40 stock ideas. The strongest bought companies adding inventory while cash and the share price were also rising. From 2024 through September 2026 its estimated price return was 88% versus 28% for eligible stocks. Drop the best stock every quarter and it still gained 38%. Try that test on the other two finalists. These estimates exclude dividends and some exits are unknown.
+They were chosen on 2020 to 2023, then followed through September 2026. Buying companies that stock up while their cash and share price rise turned $10,000 into $18,800, against $16,000 for the S&P 500. The other two roughly matched it or fell behind, and on a fuller list of companies since 2011 all three lost to it. Drag the handles to see any stretch.
 
-## Explore the experiment
+Neither line includes dividends. The years since 2024 also helped pick these three, so they aren't a clean test. The fuller list is from [Hindsight](https://opentoken2.vercel.app/p/hindsight). This is research, not investment advice.
 
-Choose a finalist, select a period and inspect the quarterly returns or individual holdings. Try higher transaction costs or losses on unknown exits. The full list includes all 480 trials, including failures.
+## Changing it
 
-[How the finalists were selected](selection.md) · [Stockroom data and sources](https://github.com/monterey-ai-labs/new-projects/blob/main/stockroom/research/SOURCES.md) · [Open Stockroom](https://opentoken2.vercel.app/p/stockroom)
-
-## Reproduce
-
-From this directory run `node research.mjs ../stockroom/equities.gz` with Node 24 and the original [Stockroom snapshot](https://github.com/monterey-ai-labs/new-projects/tree/main/stockroom). The app works directly from the included results file. Run `node --test verify.mjs` to check the published results. No server-side data calls or third-party scripts are needed.
-
-These are quarterly price estimates, with incomplete corporate actions, missing exits, and no dividends. Restatements can affect field availability. The sample was already seen, and the published finalists were chosen after many tests. No result is a forecast.
+- `graph.js` and `style.css` draw `data.json`. `node make.mjs` rebuilds it from `results.gz`, which has all 480 tries.
+- `ideas.js` has the ideas, and [selection.md](selection.md) says how the three were chosen.
+- To run every try again, use `node research.mjs ../stockroom/equities.gz` with the [Stockroom](https://github.com/monterey-ai-labs/stockroom) data.
+- `node --test verify.mjs` checks the numbers.
 
 **[View this project on OpenToken](https://opentoken2.vercel.app/p/stockroom-trials)**
 
